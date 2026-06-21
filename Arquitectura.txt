@@ -1,0 +1,5 @@
+API -> Aplicacion -> Dominio 
+Infraestructura |
+
+infra  Apphost -> API 
+metricts API-> ServiceDefaults
