@@ -1,37 +1,47 @@
 using Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Data.Repository;
 
 public class DepartamentoRepository : IDepartamentoRepository
 {
-    public Task AddAsync(Departamento departamento)
+
+    private readonly infrastructure.Data.ApplicationContext _context;
+
+    public DepartamentoRepository(infrastructure.Data.ApplicationContext context)
     {
-        throw new NotImplementedException();
+        _context = context;
+    }
+    
+    public async Task AddAsync(Departamento departamento)
+    {
+        await _context.Departamentos.AddAsync(departamento);
+        await _context.SaveChangesAsync();
     }
 
-    public Task DeleteAsync(int id)
+    public async Task DeleteAsync(int id)
     {
-        throw new NotImplementedException();
+        var departamento = await _context.Departamentos.FindAsync(id);
+        if (departamento != null)
+        {
+            _context.Departamentos.Remove(departamento);
+            await _context.SaveChangesAsync();
+        }
     }
 
     public async Task<List<Departamento>> GetAllAsync()
     {
-        return await Task.FromResult(
-            new List<Departamento>
-            {
-                new Departamento { Id = 1, Nombre = "Departamento de TI" },
-                new Departamento { Id = 2, Nombre = "Departamento de RH" },
-                new Departamento { Id = 3, Nombre = "Departamento de Marketing" }
-            });
+        return await _context.Departamentos.ToListAsync();
     }
 
-    public Task<Departamento?> GetByIdAsync(int id)
+    public async Task<Departamento?> GetByIdAsync(int id)
     {
-        throw new NotImplementedException();
+        return await _context.Departamentos.FindAsync(id);
     }
 
-    public Task UpdateAsync(Departamento departamento)
+    public async Task UpdateAsync(Departamento departamento)
     {
-        throw new NotImplementedException();
+        _context.Departamentos.Update(departamento);
+        await _context.SaveChangesAsync();
     }
 }
