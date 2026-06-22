@@ -9,6 +9,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 builder.Services.AddInfrastructure();
 builder.Services.AddScoped<IDepartamentoGetAll, DepartamentoGetAll>();
+builder.Services.AddScoped<IDepartamentoGetByid, DepartamentoGetByid>();
 
 
 var app = builder.Build();
@@ -32,6 +33,19 @@ if (app.Environment.IsDevelopment())
         dbContext.SaveChanges();
     }
 }
+
+app.MapGet(
+        "/departamentos/{id}", 
+        async (int id, IDepartamentoGetByid departamentoGetByid) =>
+        {
+            var departamento = await departamentoGetByid.Execute(id);
+            if (departamento == null)
+            {
+                return Results.NotFound();
+            }
+            return Results.Ok(departamento);
+      }
+    );
 
 app.MapGet(
         "/departamentos", 
