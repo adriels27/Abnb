@@ -24,7 +24,7 @@ public class DepartamentoGetByid : IDepartamentoGetByid
             return null;
         }
         
-        return new DepartamentoGetByidDto(departamento.Id, departamento.Nombre);
+        return new DepartamentoGetByidDto(departamento.Id, departamento.Nombre.Value);
     }
 }
 public record DepartamentoGetByidDto(int Id, string Nombre);
